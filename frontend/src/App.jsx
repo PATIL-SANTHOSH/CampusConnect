@@ -22,7 +22,7 @@ function App() {
     <div className="site-shell">
       <header className="site-header">
         <a className="brand" href="#home" onClick={closeMenu} aria-label="CampusConnect home">
-          <span className="brand-mark">C<span>+</span></span>
+          <img className="brand-logo" src="/campusconnect-logo.jpg" alt="Rajiv Gandhi University of Knowledge Technologies, Ongole emblem" />
           <span className="brand-copy"><strong>CampusConnect</strong><small>RGUKT · ONGOLE</small></span>
         </a>
 
@@ -146,7 +146,7 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <a className="brand footer-brand" href="#home"><span className="brand-mark">C<span>+</span></span><span className="brand-copy"><strong>CampusConnect</strong><small>RGUKT · ONGOLE</small></span></a>
+        <a className="brand footer-brand" href="#home"><img className="brand-logo" src="/campusconnect-logo.jpg" alt="Rajiv Gandhi University of Knowledge Technologies, Ongole emblem" /><span className="brand-copy"><strong>CampusConnect</strong><small>RGUKT · ONGOLE</small></span></a>
         <p>Connecting people. Creating campus memories.</p>
         <span className="footer-copy">© {new Date().getFullYear()} CampusConnect · RGUKT Ongole</span>
       </footer>
