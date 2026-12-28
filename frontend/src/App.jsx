@@ -75,9 +75,9 @@ function App() {
         <section className="roles-section" id="get-started">
           <div className="center-heading"><span /><h2>Access Your Space</h2><span /></div>
           <div className="role-grid">
-            <a className="role-card" href="#get-started"><span className="role-icon">◆</span><span><strong>Student</strong><small>Explore & participate in events</small></span><b>→</b></a>
-            <a className="role-card" href="#get-started"><span className="role-icon">♟</span><span><strong>Event Manager</strong><small>Organize and manage events</small></span><b>→</b></a>
-            <a className="role-card" href="#get-started"><span className="role-icon">✦</span><span><strong>Administration</strong><small>Oversee and manage the platform</small></span><b>→</b></a>
+            <a className="role-card" href="/student-login"><span className="role-icon">◆</span><span><strong>Student</strong><small>Explore & participate in events</small></span><b>→</b></a>
+            <a className="role-card" href="/event-manager-login"><span className="role-icon">♟</span><span><strong>Event Manager</strong><small>Organize and manage events</small></span><b>→</b></a>
+            <a className="role-card" href="/admin-login"><span className="role-icon">✦</span><span><strong>Administration</strong><small>Oversee and manage the platform</small></span><b>→</b></a>
           </div>
           <p className="access-note">Secure sign-in and role-based access will be connected in the next development phase.</p>
         </section>
