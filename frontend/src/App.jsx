@@ -13,7 +13,7 @@ const steps = [
   { title: 'Make it Happen', description: 'Turn ideas into achievements.', icon: '➤' },
 ]
 
-function PortalLogin({ role, allowRegister = false }) {
+function PortalLogin({ role }) {
   const title = role === 'admin' ? 'Administration' : role === 'event-manager' ? 'Event Manager' : 'Student'
   const description = role === 'student' ? 'Sign in to explore events and volunteer opportunities.' : role === 'event-manager' ? 'Sign in to manage your assigned campus events.' : 'Sign in to oversee CampusConnect.'
   return (
@@ -31,7 +31,6 @@ function PortalLogin({ role, allowRegister = false }) {
           <div className="portal-form-meta"><label className="remember-label"><input type="checkbox" /> Remember me</label><a href="mailto:campusconnect@rgukt.ac.in?subject=Password%20assistance">Forgot password?</a></div>
           <button className="button button-primary portal-submit" type="submit">Login to {title} →</button>
         </form>
-        {allowRegister && <p className="portal-register">New to CampusConnect? <a href="/student-register">Create a student account</a></p>}
         <p className="portal-demo-note">Authentication will be enabled after Supabase integration.</p>
       </section></main><footer className="portal-footer">© {new Date().getFullYear()} CampusConnect · RGUKT Ongole</footer>
     </div>
@@ -41,7 +40,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
   const path = window.location.pathname.replace(/\/$/, '')
-  if (path === '/student-login') return <PortalLogin role="student" allowRegister />
+  if (path === '/student-login') return <PortalLogin role="student" />
   if (path === '/event-manager-login') return <PortalLogin role="event-manager" />
   if (path === '/admin-login') return <PortalLogin role="admin" />
 
