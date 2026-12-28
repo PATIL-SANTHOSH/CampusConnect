@@ -76,9 +76,11 @@ function RoleDashboard({ role }) {
         <header className="dashboard-topbar"><div><span className="dashboard-eyebrow">RGUKT ONGOLE · CAMPUSCONNECT</span><h1>{data.title}</h1></div><div className="dashboard-user"><span className="dashboard-avatar">{role === 'student' ? 'S' : role === 'admin' ? 'A' : 'E'}</span><span><strong>{role === 'student' ? 'Student' : role === 'admin' ? 'Administrator' : 'Event Manager'}</strong><small>{data.label}</small></span></div></header>
         <section className="dashboard-welcome"><div><span className="section-kicker">{active.toUpperCase()}</span><h2>{active === 'Overview' ? data.title : active}</h2><p>{active === 'Overview' ? data.subtitle : 'This section will be connected to the CampusConnect backend.'}</p></div><span className="welcome-decoration">✦</span></section>
         {active === 'Overview' ? (
-        <section className="dashboard-stats">{data.stats.map(([label, value]) => <article className="dashboard-stat" key={label}><span>{label}</span><strong>{value}</strong></article>)}</section>
-        <section className="dashboard-section-heading"><div><h2>{data.heading}</h2><p>{data.description}</p></div></section>
-        <section className="dashboard-action-grid">{data.cards.map(([title, description, action], index) => <article className="dashboard-action-card" key={title}><span className="dashboard-action-icon">{['✦','▤','♧'][index]}</span><h3>{title}</h3><p>{description}</p><button onClick={() => setActive(data.nav[index + 1] || data.nav[0])}>{action} →</button></article>)}</section>
+        <>
+          <section className="dashboard-stats">{data.stats.map(([label, value]) => <article className="dashboard-stat" key={label}><span>{label}</span><strong>{value}</strong></article>)}</section>
+          <section className="dashboard-section-heading"><div><h2>{data.heading}</h2><p>{data.description}</p></div></section>
+          <section className="dashboard-action-grid">{data.cards.map(([title, description, action], index) => <article className="dashboard-action-card" key={title}><span className="dashboard-action-icon">{['✦','▤','♧'][index]}</span><h3>{title}</h3><p>{description}</p><button onClick={() => setActive(data.nav[index + 1] || data.nav[0])}>{action} →</button></article>)}</section>
+        </>
         ) : (
         <section className="dashboard-placeholder"><span>✦</span><h2>{active}</h2><p>{data.label} features for this section will be built next.</p></section>
         )}
