@@ -39,7 +39,7 @@ function App() {
             <div className="hero-actions"><a className="button button-primary" href="#events">Explore Events <span>→</span></a><a className="button button-outline" href="#about">Discover More</a></div>
           </div>
           <div className="hero-visual">
-            <img className="hero-campus-image" src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=85" alt="University campus building" />
+            <img className="hero-campus-image" src="/ssn.png" alt="University campus building" />
             <div className="hero-logo-card"><img src="/campusconnect-logo.png" alt="RGUKT Ongole emblem" /><strong>RGUKT Ongole</strong><span>CAMPUS CONNECTIONS</span></div>
             <div className="hero-wave" />
           </div>
