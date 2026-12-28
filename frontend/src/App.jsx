@@ -22,7 +22,7 @@ function App() {
     <div className="site-shell">
       <header className="site-header">
         <a className="brand" href="#home" onClick={closeMenu} aria-label="CampusConnect home">
-          <img className="brand-logo" src="/campusconnect-logo.jpg" alt="Rajiv Gandhi University of Knowledge Technologies, Ongole emblem" />
+          <img className="brand-logo" src="/campusconnect-logo.png" alt="Rajiv Gandhi University of Knowledge Technologies, Ongole emblem" />
           <span className="brand-copy"><strong>CampusConnect</strong><small>RGUKT · ONGOLE</small></span>
         </a>
 
@@ -57,7 +57,7 @@ function App() {
             <div className="art-sun" />
             <div className="art-card art-card-top"><span className="mini-icon">✦</span><span><b>Ideas in motion</b><small>Make something happen</small></span></div>
             <div className="art-center">
-              <div className="art-monogram">C<span>+</span></div>
+              <img className="hero-brand-logo" src="/campusconnect-logo.png" alt="RGUKT Ongole emblem" />
               <div className="art-center-label">CAMPUS<br />CONNECTIONS</div>
             </div>
             <div className="art-card art-card-bottom"><span className="people-icon">♧</span><span><b>Better together</b><small>Find your community</small></span></div>
@@ -146,7 +146,7 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <a className="brand footer-brand" href="#home"><img className="brand-logo" src="/campusconnect-logo.jpg" alt="Rajiv Gandhi University of Knowledge Technologies, Ongole emblem" /><span className="brand-copy"><strong>CampusConnect</strong><small>RGUKT · ONGOLE</small></span></a>
+        <a className="brand footer-brand" href="#home"><img className="brand-logo" src="/campusconnect-logo.png" alt="Rajiv Gandhi University of Knowledge Technologies, Ongole emblem" /><span className="brand-copy"><strong>CampusConnect</strong><small>RGUKT · ONGOLE</small></span></a>
         <p>Connecting people. Creating campus memories.</p>
         <span className="footer-copy">© {new Date().getFullYear()} CampusConnect · RGUKT Ongole</span>
       </footer>
