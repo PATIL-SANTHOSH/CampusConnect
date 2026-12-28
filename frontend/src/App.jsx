@@ -36,6 +36,58 @@ function PortalLogin({ role }) {
     </div>
   )
 }
+
+const dashboardContent = {
+  student: {
+    label: 'Student Portal', title: 'Welcome back, Student', subtitle: 'Your campus life, all in one place.',
+    nav: ['Overview', 'Explore Events', 'My Applications', 'My Team', 'Notifications'],
+    stats: [['Upcoming Events', '06'], ['My Applications', '02'], ['Tasks Pending', '03']],
+    heading: 'Discover what’s happening', description: 'Explore campus events and find opportunities to participate.',
+    cards: [['Explore Events', 'Find events and apply to volunteer teams.', 'Browse events'], ['My Applications', 'Track the status of your volunteer applications.', 'View applications'], ['Notifications', 'Stay updated with approvals, tasks and announcements.', 'Open notifications']]
+  },
+  'event-manager': {
+    label: 'Event Manager Portal', title: 'Event Manager Dashboard', subtitle: 'Plan events and coordinate your teams.',
+    nav: ['Overview', 'My Events', 'Volunteer Applications', 'Teams', 'Notifications'],
+    stats: [['Assigned Events', '02'], ['Applications', '24'], ['Active Teams', '05']],
+    heading: 'Manage your events', description: 'Everything you need to coordinate volunteers and deliver successful events.',
+    cards: [['My Events', 'View and update the events assigned to you.', 'Manage events'], ['Volunteer Applications', 'Review student applications and manage approvals.', 'Review applications'], ['Teams & Team Heads', 'Create teams, assign volunteers and appoint Team Heads.', 'Manage teams']]
+  },
+  admin: {
+    label: 'Administration Portal', title: 'Admin Dashboard', subtitle: 'Oversee events and manage CampusConnect.',
+    nav: ['Overview', 'Events', 'Event Managers', 'Users', 'Platform Settings'],
+    stats: [['Total Events', '08'], ['Event Managers', '05'], ['Registered Students', '1,240']],
+    heading: 'Platform overview', description: 'Manage campus events, assign Event Managers and monitor platform activity.',
+    cards: [['Create an Event', 'Set up a new campus event and assign its managers.', 'Create event'], ['Event Managers', 'Create accounts and assign managers to events.', 'Manage managers'], ['User Management', 'Oversee student and staff accounts.', 'Manage users']]
+  }
+}
+
+function RoleDashboard({ role }) {
+  const data = dashboardContent[role]
+  const [active, setActive] = useState('Overview')
+  return (
+    <div className="dashboard-shell">
+      <aside className="dashboard-sidebar">
+        <a className="dashboard-brand" href="/"><img src="/campusconnect-logo.png" alt="RGUKT Ongole" /><span><strong>CampusConnect</strong><small>RGUKT Ongole</small></span></a>
+        <div className="dashboard-role-label">{data.label}</div>
+        <nav className="dashboard-nav">{data.nav.map((item, index) => <button key={item} className={active === item ? 'active' : ''} onClick={() => setActive(item)}><span>{['⌂','▦','♧','♙','⚙'][index]}</span>{item}</button>)}</nav>
+        <a className="dashboard-logout" href="/">← Back to Home</a>
+      </aside>
+      <main className="dashboard-main">
+        <header className="dashboard-topbar"><div><span className="dashboard-eyebrow">RGUKT ONGOLE · CAMPUSCONNECT</span><h1>{data.title}</h1></div><div className="dashboard-user"><span className="dashboard-avatar">{role === 'student' ? 'S' : role === 'admin' ? 'A' : 'E'}</span><span><strong>{role === 'student' ? 'Student' : role === 'admin' ? 'Administrator' : 'Event Manager'}</strong><small>{data.label}</small></span></div></header>
+        <section className="dashboard-welcome"><div><span className="section-kicker">{active.toUpperCase()}</span><h2>{active === 'Overview' ? data.title : active}</h2><p>{active === 'Overview' ? data.subtitle : 'This section will be connected to the CampusConnect backend.'}</p></div><span className="welcome-decoration">✦</span></section>
+        {#if active === 'Overview'}
+        <section className="dashboard-stats">{data.stats.map(([label, value]) => <article className="dashboard-stat" key={label}><span>{label}</span><strong>{value}</strong></article>)}</section>
+        <section className="dashboard-section-heading"><div><h2>{data.heading}</h2><p>{data.description}</p></div></section>
+        <section className="dashboard-action-grid">{data.cards.map(([title, description, action], index) => <article className="dashboard-action-card" key={title}><span className="dashboard-action-icon">{['✦','▤','♧'][index]}</span><h3>{title}</h3><p>{description}</p><button onClick={() => setActive(data.nav[index + 1] || data.nav[0])}>{action} →</button></article>)}</section>
+        {:else}
+        <section className="dashboard-placeholder"><span>✦</span><h2>{active}</h2><p>{data.label} features for this section will be built next.</p></section>
+        {/if}
+        <footer className="dashboard-footer">© {new Date().getFullYear()} CampusConnect · RGUKT Ongole</footer>
+      </main>
+    </div>
+  )
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
@@ -43,6 +95,9 @@ function App() {
   if (path === '/student-login') return <PortalLogin role="student" />
   if (path === '/event-manager-login') return <PortalLogin role="event-manager" />
   if (path === '/admin-login') return <PortalLogin role="admin" />
+  if (path === '/student-dashboard') return <RoleDashboard role="student" />
+  if (path === '/event-manager-dashboard') return <RoleDashboard role="event-manager" />
+  if (path === '/admin-dashboard') return <RoleDashboard role="admin" />
 
   return (
     <div className="site-shell">
