@@ -2,154 +2,87 @@ import { useState } from 'react'
 import './App.css'
 
 const eventTypes = [
-  { number: '01', title: 'Cultural', description: 'Music, dance, theatre and the moments that bring our campus together.', icon: '✦' },
-  { number: '02', title: 'Technical', description: 'Build, compete and explore ideas through tech fests and challenges.', icon: '⌘' },
-  { number: '03', title: 'Sports', description: 'Show your team spirit, take the field and celebrate every achievement.', icon: '◈' },
+  { title: 'Cultural', description: 'Festivals, arts & more', icon: '🎭', tone: 'rose' },
+  { title: 'Technical', description: 'Hackathons, workshops', icon: '⌘', tone: 'gold' },
+  { title: 'Sports', description: 'Games, competitions', icon: '🏆', tone: 'rose' },
 ]
 
 const steps = [
-  { number: '01', title: 'Explore events', description: 'Find upcoming campus events, discover what interests you and see the teams behind them.' },
-  { number: '02', title: 'Join a team', description: 'Apply to volunteer for a team where your skills and enthusiasm can make a difference.' },
-  { number: '03', title: 'Make it happen', description: 'Stay connected with updates, tasks and announcements as the campus comes alive.' },
+  { title: 'Explore Events', description: 'Find events that interest you.', icon: '⌕' },
+  { title: 'Join a Team', description: 'Be a part of an amazing team.', icon: '♟' },
+  { title: 'Make it Happen', description: 'Turn ideas into achievements.', icon: '➤' },
 ]
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-
   const closeMenu = () => setMenuOpen(false)
 
   return (
     <div className="site-shell">
       <header className="site-header">
         <a className="brand" href="#home" onClick={closeMenu} aria-label="CampusConnect home">
-          <img className="brand-logo" src="/campusconnect-logo.png" alt="Rajiv Gandhi University of Knowledge Technologies, Ongole emblem" />
-          <span className="brand-copy"><strong>CampusConnect</strong><small>RGUKT · ONGOLE</small></span>
+          <img className="brand-logo" src="/campusconnect-logo.png" alt="RGUKT Ongole emblem" />
+          <span className="brand-copy"><strong>RGUKT Ongole</strong><small>CampusConnect</small></span>
         </a>
-
-        <button className="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
-          <span /><span /><span />
-        </button>
-
+        <button className="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span /><span /><span /></button>
         <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
-          <a href="#about" onClick={closeMenu}>About</a>
-          <a href="#events" onClick={closeMenu}>Explore events</a>
-          <a href="#how-it-works" onClick={closeMenu}>How it works</a>
-          <a className="nav-cta" href="#get-started" onClick={closeMenu}>Get started <span>↗</span></a>
+          <a href="#about" onClick={closeMenu}>About</a><a href="#events" onClick={closeMenu}>Explore Events</a><a href="#how-it-works" onClick={closeMenu}>How It Works</a><a href="#get-started" onClick={closeMenu}>Get Started</a>
         </nav>
+        <a className="header-login" href="#get-started">♙ <span>Login</span></a>
       </header>
 
       <main>
         <section className="hero-section" id="home">
           <div className="hero-copy">
-            <div className="eyebrow"><span className="eyebrow-dot" /> THE CAMPUS, CONNECTED</div>
-            <h1>Big ideas.<br /><em>One campus.</em><br />Endless possibilities.</h1>
-            <p className="hero-description">Your place to discover campus events, find your people and turn every college moment into something memorable.</p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#get-started">Explore CampusConnect <span>↗</span></a>
-              <a className="text-link" href="#about">Discover more <span>↓</span></a>
-            </div>
-            <div className="hero-note"><span className="note-line" /> Made for the RGUKT Ongole community</div>
+            <h1>Big ideas. One campus.<br /><em>Endless possibilities.</em></h1>
+            <p className="hero-description">CampusConnect brings together students, events and opportunities at RGUKT Ongole.</p>
+            <div className="hero-actions"><a className="button button-primary" href="#events">Explore Events <span>→</span></a><a className="button button-outline" href="#about">Discover More</a></div>
           </div>
-
-          <div className="hero-art" aria-label="Illustration representing a connected campus community">
-            <div className="art-orbit orbit-one" />
-            <div className="art-orbit orbit-two" />
-            <div className="art-sun" />
-            <div className="art-card art-card-top"><span className="mini-icon">✦</span><span><b>Ideas in motion</b><small>Make something happen</small></span></div>
-            <div className="art-center">
-              <img className="hero-brand-logo" src="/campusconnect-logo.png" alt="RGUKT Ongole emblem" />
-              <div className="art-center-label">CAMPUS<br />CONNECTIONS</div>
-            </div>
-            <div className="art-card art-card-bottom"><span className="people-icon">♧</span><span><b>Better together</b><small>Find your community</small></span></div>
-            <span className="art-spark spark-one">✳</span><span className="art-spark spark-two">✧</span>
-            <span className="art-caption">DISCOVER · PARTICIPATE · CREATE</span>
+          <div className="hero-visual">
+            <img className="hero-campus-image" src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=85" alt="University campus building" />
+            <div className="hero-logo-card"><img src="/campusconnect-logo.png" alt="RGUKT Ongole emblem" /><strong>RGUKT Ongole</strong><span>CAMPUS CONNECTIONS</span></div>
+            <div className="hero-wave" />
           </div>
-          <div className="hero-index"><span>01</span><i /> A NEW WAY TO EXPERIENCE CAMPUS</div>
         </section>
 
         <section className="intro-section" id="about">
-          <div className="section-kicker">A CAMPUS THAT COMES ALIVE</div>
-          <div className="intro-grid">
-            <h2>More than events.<br /><em>It's your campus story.</em></h2>
-            <div className="intro-copy">
-              <p>CampusConnect brings the college community closer. From the first event announcement to the final celebration, discover opportunities to participate, collaborate and create memories together.</p>
-              <a className="underlined-link" href="#how-it-works">See how it works <span>↗</span></a>
-            </div>
+          <div className="intro-photo-wrap"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=85" alt="University campus" /></div>
+          <div className="intro-copy"><div className="section-kicker">ABOUT US</div><h2>About CampusConnect</h2><p>A unified platform to discover events, join teams, and be part of the vibrant RGUKT community.</p><p>From cultural fests to technical workshops, CampusConnect helps you stay connected and make the most of campus life.</p><a className="button button-primary small-button" href="#how-it-works">Learn More →</a></div>
+          <div className="intro-benefits"><div><span>♟</span>Connect<br />with Peers</div><div><span>▦</span>Explore<br />Events</div><div><span>☆</span>Showcase<br />Your Talent</div></div>
+        </section>
+
+        <section className="categories-section" id="events">
+          <div className="center-heading"><span /> <h2>Explore Events</h2> <span /></div>
+          <div className="category-grid">{eventTypes.map((event) => <a className={`category-card ${event.tone}`} href="#upcoming" key={event.title}><span className="category-icon">{event.icon}</span><span className="category-copy"><strong>{event.title}</strong><small>{event.description}</small></span><b className="round-arrow">→</b></a>)}</div>
+        </section>
+
+        <section className="how-section" id="how-it-works">
+          <div className="center-heading"><span /><h2>How It Works</h2><span /></div>
+          <div className="steps-grid">{steps.map((step, index) => <div className="step-card" key={step.title}><div className="step-icon">{step.icon}</div><h3>{index + 1}. {step.title}</h3><p>{step.description}</p></div>)}</div>
+        </section>
+
+        <section className="upcoming-section" id="upcoming">
+          <div className="upcoming-intro"><div className="section-kicker">DON'T MISS OUT</div><h2>Upcoming Events</h2><p>Don’t miss out on what’s happening around campus!</p><a className="button button-primary small-button" href="#get-started">View All Events →</a></div>
+          <div className="upcoming-grid">
+            <article className="upcoming-card"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=85" alt="Technology event audience" /><div className="upcoming-meta"><small>▦ &nbsp; Date to be announced</small><strong>Tech Fest</strong><span className="tag technical">Technical</span></div></article>
+            <article className="upcoming-card"><img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=85" alt="Live cultural performance" /><div className="upcoming-meta"><small>▦ &nbsp; Date to be announced</small><strong>Cultural Night</strong><span className="tag cultural">Cultural</span></div></article>
+            <article className="upcoming-card"><img src="https://images.unsplash.com/photo-1461896836934-acca5a6f1e0?auto=format&fit=crop&w=800&q=85" alt="Sports field" /><div className="upcoming-meta"><small>▦ &nbsp; Date to be announced</small><strong>Sports Meet</strong><span className="tag sports">Sports</span></div></article>
           </div>
         </section>
 
-        <section className="events-section section-pad" id="events">
-          <div className="section-heading">
-            <div><div className="section-kicker">FIND YOUR NEXT EXPERIENCE</div><h2>There's a place<br />for <em>every passion.</em></h2></div>
-            <p>Whatever sparks your curiosity, there's something happening on campus for you.</p>
-          </div>
-          <div className="event-grid">
-            {eventTypes.map((event) => (
-              <article className="event-card" key={event.number}>
-                <div className="event-card-top"><span>{event.number} / CATEGORY</span><span className="event-icon">{event.icon}</span></div>
-                <h3>{event.title}</h3>
-                <p>{event.description}</p>
-                <a href="#get-started" aria-label={`Explore ${event.title} events`}>Explore category <span>↗</span></a>
-              </article>
-            ))}
-          </div>
-          <p className="events-footnote"><span>✳</span> More events and experiences are waiting to be discovered.</p>
-        </section>
+        <section className="community-banner"><div><h2>Be a Part of Our Campus Community</h2><p>Join, volunteer, and contribute to campus events.</p></div><a className="button button-light" href="#get-started">Get Started →</a></section>
 
-        <section className="how-section section-pad" id="how-it-works">
-          <div className="how-heading">
-            <div className="section-kicker">YOUR JOURNEY STARTS HERE</div>
-            <h2>From curious to<br /><em>core team.</em></h2>
-            <p>Getting involved is simple. Find an event, meet your team and be part of the experience.</p>
-          </div>
-          <div className="steps-list">
-            {steps.map((step) => (
-              <article className="step-row" key={step.number}>
-                <span className="step-number">{step.number}</span>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-                <span className="step-arrow">↗</span>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="community-section">
-          <div className="community-pattern" aria-hidden="true">✳　✦　✳</div>
-          <div className="section-kicker">YOUR CAMPUS. YOUR COMMUNITY.</div>
-          <h2>Don't just attend.<br /><em>Be part of it.</em></h2>
-          <p>Bring your ideas, energy and talent. There's a role for you in making campus life unforgettable.</p>
-          <a className="button button-light" href="#get-started">Find your place <span>↗</span></a>
-        </section>
-
-        <section className="roles-section section-pad" id="get-started">
-          <div className="section-heading roles-heading">
-            <div><div className="section-kicker">WELCOME TO CAMPUSCONNECT</div><h2>Choose your<br /><em>way in.</em></h2></div>
-            <p>Whether you're here to participate, organize or oversee, start with the space that fits your role.</p>
-          </div>
+        <section className="roles-section" id="get-started">
+          <div className="center-heading"><span /><h2>Access Your Space</h2><span /></div>
           <div className="role-grid">
-            <a className="role-card" href="mailto:campusconnect@rguktong.ac.in?subject=Student%20access%20to%20CampusConnect">
-              <span className="role-label">01 / STUDENT</span><span className="role-symbol">↗</span>
-              <h3>I'm a student</h3><p>Explore events, apply to volunteer teams and stay in the loop.</p><span className="role-action">Student access <b>↗</b></span>
-            </a>
-            <a className="role-card role-card-featured" href="mailto:campusconnect@rguktong.ac.in?subject=Event%20Manager%20access%20to%20CampusConnect">
-              <span className="role-label">02 / EVENT MANAGER</span><span className="role-symbol">✳</span>
-              <h3>I manage an event</h3><p>Build your teams, coordinate volunteers and keep everything moving.</p><span className="role-action">Event manager access <b>↗</b></span>
-            </a>
-            <a className="role-card" href="mailto:campusconnect@rguktong.ac.in?subject=Administration%20access%20to%20CampusConnect">
-              <span className="role-label">03 / ADMINISTRATION</span><span className="role-symbol">⌂</span>
-              <h3>I'm an admin</h3><p>Oversee event proposals, approvals and the bigger picture.</p><span className="role-action">Administration access <b>↗</b></span>
-            </a>
+            <a className="role-card" href="#get-started"><span className="role-icon">◆</span><span><strong>Student</strong><small>Explore & participate in events</small></span><b>→</b></a>
+            <a className="role-card" href="#get-started"><span className="role-icon">♟</span><span><strong>Event Manager</strong><small>Organize and manage events</small></span><b>→</b></a>
+            <a className="role-card" href="#get-started"><span className="role-icon">✦</span><span><strong>Administration</strong><small>Oversee and manage the platform</small></span><b>→</b></a>
           </div>
-          <p className="access-note">Access links are placeholders for now. Secure sign-in and role-based dashboards will be connected in a later development phase.</p>
+          <p className="access-note">Secure sign-in and role-based access will be connected in the next development phase.</p>
         </section>
       </main>
-
-      <footer className="site-footer">
-        <a className="brand footer-brand" href="#home"><img className="brand-logo" src="/campusconnect-logo.png" alt="Rajiv Gandhi University of Knowledge Technologies, Ongole emblem" /><span className="brand-copy"><strong>CampusConnect</strong><small>RGUKT · ONGOLE</small></span></a>
-        <p>Connecting people. Creating campus memories.</p>
-        <span className="footer-copy">© {new Date().getFullYear()} CampusConnect · RGUKT Ongole</span>
-      </footer>
+      <footer className="site-footer"><a className="footer-brand" href="#home"><img src="/campusconnect-logo.png" alt="RGUKT Ongole emblem" /><span><strong>RGUKT Ongole</strong><small>CampusConnect</small></span></a><p>© {new Date().getFullYear()} CampusConnect. All rights reserved.</p><div className="footer-social">◉　◎　▶</div></footer>
     </div>
   )
 }
