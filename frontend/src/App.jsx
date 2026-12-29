@@ -158,7 +158,116 @@ function DashboardPage({ role, active }) {
   const page = portalPages[role][active]
   const [search, setSearch] = useState('')
   const [submitted, setSubmitted] = useState(false)
+  const [events, setEvents] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
+  const [eventForm, setEventForm] = useState({
+    title: '', category: '', description: '', venue: '',
+    start_date: '', end_date: '', application_deadline: ''
+  })
+
+  const loadAdminEvents = async () => {
+    setLoading(true)
+    setError('')
+    try {
+      const token = sessionStorage.getItem('campusconnect_access_token')
+      const response = await fetch('http://127.0.0.1:8000/events/admin/list', {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.detail || 'Unable to load events.')
+      setEvents(result.events || [])
+    } catch (loadError) {
+      setError(loadError.message || 'Unable to connect to the server.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    if (role === 'admin' && active === 'Events') loadAdminEvents()
+  }, [role, active])
+
+  const updateEventField = (field, value) => {
+    setEventForm(current => ({ ...current, [field]: value }))
+  }
+
+  const handleCreateEvent = async (event) => {
+    event.preventDefault()
+    setLoading(true)
+    setError('')
+    setSuccess('')
+    try {
+      const token = sessionStorage.getItem('campusconnect_access_token')
+      const payload = {
+        title: eventForm.title.trim(),
+        category: eventForm.category || null,
+        description: eventForm.description || null,
+        venue: eventForm.venue || null,
+        start_date: eventForm.start_date ? new Date(eventForm.start_date).toISOString() : null,
+        end_date: eventForm.end_date ? new Date(eventForm.end_date).toISOString() : null,
+        application_deadline: eventForm.application_deadline ? new Date(eventForm.application_deadline).toISOString() : null,
+      }
+      const response = await fetch('http://127.0.0.1:8000/events/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.detail || 'Unable to create event.')
+      setSuccess('Event saved as draft successfully.')
+      setEventForm({ title: '', category: '', description: '', venue: '', start_date: '', end_date: '', application_deadline: '' })
+    } catch (saveError) {
+      setError(saveError.message || 'Unable to connect to the server.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
   const rows = (page.rows || []).filter(row => row.join(' ').toLowerCase().includes(search.toLowerCase()))
+
+  if (role === 'admin' && active === 'Create Event') {
+    return (
+      <div className="dashboard-page-content">
+        <div className="dashboard-section-heading"><div><h2>Create Event</h2><p>Create a campus event. It will be saved as a draft until you publish it.</p></div></div>
+        <form className="dashboard-form-panel" onSubmit={handleCreateEvent}>
+          <h3>Event details</h3>
+          <div className="dashboard-form-grid">
+            <label>Event name *<input required maxLength="200" value={eventForm.title} onChange={e => updateEventField('title', e.target.value)} placeholder="Enter event name" /></label>
+            <label>Event category<input value={eventForm.category} onChange={e => updateEventField('category', e.target.value)} placeholder="e.g. Cultural, Technical, Sports" /></label>
+            <label className="dashboard-form-wide">Event description<textarea rows="4" value={eventForm.description} onChange={e => updateEventField('description', e.target.value)} placeholder="Describe the event" /></label>
+            <label>Start date and time<input type="datetime-local" value={eventForm.start_date} onChange={e => updateEventField('start_date', e.target.value)} /></label>
+            <label>End date and time<input type="datetime-local" value={eventForm.end_date} onChange={e => updateEventField('end_date', e.target.value)} min={eventForm.start_date || undefined} /></label>
+            <label>Application deadline<input type="datetime-local" value={eventForm.application_deadline} onChange={e => updateEventField('application_deadline', e.target.value)} /></label>
+            <label>Venue<input value={eventForm.venue} onChange={e => updateEventField('venue', e.target.value)} placeholder="Enter venue" /></label>
+          </div>
+          <button className="button button-primary" type="submit" disabled={loading}>{loading ? 'Saving...' : 'Save as Draft'}</button>
+          {error && <p className="portal-login-error" role="alert">{error}</p>}
+          {success && <p className="dashboard-form-note">{success}</p>}
+        </form>
+      </div>
+    )
+  }
+
+  if (role === 'admin' && active === 'Events') {
+    return (
+      <div className="dashboard-page-content">
+        <div className="dashboard-section-heading"><div><h2>Events</h2><p>All events saved in the CampusConnect database.</p></div><button className="button button-primary" type="button" onClick={loadAdminEvents} disabled={loading}>{loading ? 'Loading...' : 'Refresh'}</button></div>
+        {error && <p className="portal-login-error" role="alert">{error}</p>}
+        <section className="dashboard-data-panel">
+          <div className="dashboard-panel-top"><h3>Events list ({events.length})</h3><input aria-label="Search events" placeholder="Search events..." value={search} onChange={e => setSearch(e.target.value)} /></div>
+          <div className="dashboard-table-wrap"><table className="dashboard-table"><thead><tr><th>Event</th><th>Category</th><th>Venue</th><th>Start date</th><th>Status</th></tr></thead>
+            <tbody>{events.filter(item => [item.title, item.category, item.venue, item.status].join(' ').toLowerCase().includes(search.toLowerCase())).map(item => <tr key={item.id}><td>{item.title}</td><td>{item.category || '—'}</td><td>{item.venue || '—'}</td><td>{item.start_date ? new Date(item.start_date).toLocaleString() : '—'}</td><td><span className="dashboard-status">{item.status}</span></td></tr>)}</tbody>
+          </table>{!loading && events.length === 0 && <p className="dashboard-empty">No events have been created yet.</p>}{!loading && events.length > 0 && events.filter(item => [item.title, item.category, item.venue, item.status].join(' ').toLowerCase().includes(search.toLowerCase())).length === 0 && <p className="dashboard-empty">No matching events found.</p>}</div>
+        </section>
+      </div>
+    )
+  }
+
   return (
     <div className="dashboard-page-content">
       <div className="dashboard-section-heading"><div><h2>{active}</h2><p>{page.description}</p></div></div>
