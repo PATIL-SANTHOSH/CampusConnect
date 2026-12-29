@@ -4,8 +4,9 @@ from uuid import UUID
 
 from fastapi import APIRouter, Header, HTTPException
 from pydantic import BaseModel, Field
+from supabase import create_client
 
-from app.database import admin_supabase, supabase
+from app.database import SUPABASE_KEY, SUPABASE_URL, admin_supabase, supabase
 
 router = APIRouter()
 
@@ -118,12 +119,32 @@ def create_event(event: EventCreate, authorization: str | None = Header(default=
         raise HTTPException(status_code=500, detail="Unable to create the event. Please check the event details and try again.")
 
 
+def get_authenticated_events_client(authorization: str | None):
+    if not authorization or not authorization.lower().startswith("bearer "):
+        raise HTTPException(status_code=401, detail="Authentication required.")
+    token = authorization.split(" ", 1)[1].strip()
+    if not token:
+        raise HTTPException(status_code=401, detail="Authentication required.")
+    try:
+        auth_response = supabase.auth.get_user(token)
+    except Exception:
+        raise HTTPException(status_code=401, detail="Session is invalid or expired.")
+    if not auth_response or not auth_response.user:
+        raise HTTPException(status_code=401, detail="Session is invalid or expired.")
+
+    # Use a request-scoped client so user JWTs are not shared between requests.
+    user_client = create_client(SUPABASE_URL, SUPABASE_KEY)
+    user_client.postgrest.auth(token)
+    return user_client
+
+
 @router.get("/")
-def get_events():
-    """Fetch published events for public/student-facing views."""
+def get_events(authorization: str | None = Header(default=None)):
+    """Fetch published events using the authenticated user's RLS permissions."""
+    user_client = get_authenticated_events_client(authorization)
     try:
         response = (
-            supabase.table("events").select("*")
+            user_client.table("events").select("*")
             .eq("status", "published")
             .order("created_at", desc=True).execute()
         )
@@ -134,11 +155,12 @@ def get_events():
 
 
 @router.get("/{event_id}")
-def get_event(event_id: UUID):
-    """Fetch one published event by its ID."""
+def get_event(event_id: UUID, authorization: str | None = Header(default=None)):
+    """Fetch one published event using the authenticated user's RLS permissions."""
+    user_client = get_authenticated_events_client(authorization)
     try:
         response = (
-            supabase.table("events").select("*")
+            user_client.table("events").select("*")
             .eq("id", str(event_id)).eq("status", "published").limit(1).execute()
         )
         if not response.data:
