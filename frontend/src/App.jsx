@@ -128,29 +128,29 @@ function PortalLogin({ role }) {
 
 const portalPages = {
   student: {
-    'Explore Events': { description:'Find campus events and discover ways to participate.', cards:[['Tech Fest','Technical · Registration open','Explore event'],['Cultural Night','Cultural · Coming soon','View details'],['Inter-College Sports Meet','Sports · Volunteer applications open','Explore event']] },
-    'Event Details': { description:'Review event information before applying.', cards:[['Tech Fest','A celebration of technology, innovation and creativity.','View event schedule'],['Event information','Venue: RGUKT Ongole · Date: To be announced','Check eligibility'],['Volunteer teams','Stage Management · Photography · Hospitality','See available teams']] },
-    'Apply to Volunteer': { description:'Choose an event and the team you would like to join.', form:['Select event','Select preferred team','Why would you like to join?'] },
-    'My Applications': { description:'Track the progress of your volunteer applications.', columns:['Event','Team','Applied on','Status'], rows:[['Tech Fest','Photography','29 Dec 2026','Under review'],['Cultural Night','Hospitality','27 Dec 2026','Approved']] },
-    'My Team': { description:'View your assigned team and team announcements.', cards:[['Photography Team','Event: Tech Fest · Team Head: To be assigned','View members'],['Your role','Volunteer · Your team assignments will appear here.','Team details']] },
-    'Tasks': { description:'Keep track of tasks assigned by your Team Head or Event Manager.', cards:[['Prepare event coverage checklist','Photography Team · Pending','Mark as complete'],['Attend volunteer briefing','Time and venue to be announced','View task']] },
-    'Notifications': { description:'Important updates about your applications, events and tasks.', cards:[['Application received','Your Tech Fest application is under review.','Today'],['Welcome to the team','Your volunteer application was approved.','Yesterday'],['CampusConnect update','Check the event page for new announcements.','Earlier']] }
+    'Explore Events': { description:'Events published by your college will appear here.', cards:[] },
+    'Event Details': { description:'Select an event to view its details.', cards:[] },
+    'Apply to Volunteer': { description:'Choose an available event and team when applications open.', form:['Select event','Select preferred team','Why would you like to join?'] },
+    'My Applications': { description:'Your volunteer applications will appear here.', columns:['Event','Team','Applied on','Status'], rows:[] },
+    'My Team': { description:'Your assigned volunteer teams will appear here.', cards:[] },
+    'Tasks': { description:'Tasks assigned to you will appear here.', cards:[] },
+    'Notifications': { description:'Your CampusConnect notifications will appear here.', cards:[] }
   },
   'event-manager': {
-    'My Events': { description:'Events assigned to you by the administration.', cards:[['Tech Fest','Technical · Date to be announced · Active','Open event'],['Cultural Night','Cultural · Date to be announced · Planning','Open event']] },
-    'Event Details': { description:'Review and update the details of your assigned event.', form:['Event name','Event description','Event date','Venue'] },
-    'Volunteer Applications': { description:'Review student applications and make approval decisions.', columns:['Student','Event','Preferred team','Status'], rows:[['Aarav Kumar','Tech Fest','Photography','Pending'],['Ananya Reddy','Tech Fest','Stage Management','Pending'],['Rahul Patil','Cultural Night','Hospitality','Approved']] },
-    'Teams': { description:'Create and organize teams for your event.', cards:[['Stage Management','8 volunteers · Team Head not assigned','Manage team'],['Photography','5 volunteers · Team Head assigned','Manage team'],['Hospitality','10 volunteers · Team Head assigned','Manage team']], form:['New team name','Select event','Team description'] },
-    'Team Head Management': { description:'Promote an approved volunteer to Team Head. Team Heads are existing volunteers, not separate accounts.', columns:['Volunteer','Team','Current role','Action'], rows:[['Aarav Kumar','Photography','Volunteer','Make Team Head'],['Ananya Reddy','Stage Management','Volunteer','Make Team Head']] },
-    'Notifications': { description:'Updates related to your assigned events and volunteer teams.', cards:[['New volunteer applications','3 applications need your review.','Today'],['Event assignment','You have been assigned to Tech Fest.','Yesterday']] }
+    'My Events': { description:'Events assigned to you by the administration will appear here.', cards:[] },
+    'Event Details': { description:'Select an assigned event to view or update its details.', form:['Event name','Event description','Event date','Venue'] },
+    'Volunteer Applications': { description:'Student applications for your assigned events will appear here.', columns:['Student','Event','Preferred team','Status'], rows:[] },
+    'Teams': { description:'Volunteer teams for your assigned events will appear here.', cards:[], form:['New team name','Select event','Team description'] },
+    'Team Head Management': { description:'Approved volunteers eligible for Team Head promotion will appear here.', columns:['Volunteer','Team','Current role','Action'], rows:[] },
+    'Notifications': { description:'Updates related to your assigned events and volunteer teams will appear here.', cards:[] }
   },
   admin: {
-    'Events': { description:'View and oversee all campus events on CampusConnect.', columns:['Event','Category','Event Managers','Status'], rows:[['Tech Fest','Technical','2','Planning'],['Cultural Night','Cultural','1','Active'],['Sports Meet','Sports','2','Draft']] },
+    'Events': { description:'Events created on CampusConnect will appear here.', columns:['Event','Category','Event Managers','Status'], rows:[] },
     'Create Event': { description:'Create a campus event and assign Event Managers.', form:['Event name','Event category','Event description','Start date','End date','Venue'] },
-    'Event Managers': { description:'Manage Event Manager accounts and their assignments.', columns:['Name','College email','Assigned events','Status'], rows:[['Manager One','manager1@rgukt.ac.in','Tech Fest','Active'],['Manager Two','manager2@rgukt.ac.in','Cultural Night','Active']] },
+    'Event Managers': { description:'Event Manager accounts provisioned by the administration will appear here.', columns:['Name','College email','Assigned events','Status'], rows:[] },
     'Assign Managers': { description:'Assign one or more Event Managers to an event.', form:['Select event','Select Event Manager','Additional manager (optional)'] },
-    'Users': { description:'View and manage student and staff accounts provisioned by the college.', columns:['Name','College email','Role','Account status'], rows:[['Student One','student1@rgukt.ac.in','Student','Active'],['Manager One','manager1@rgukt.ac.in','Event Manager','Active'],['Student Two','student2@rgukt.ac.in','Student','Active']] },
-    'Platform Settings': { description:'Review the basic settings for your CampusConnect installation.', form:['College name','Official email domain','Support email','Platform announcement'] }
+    'Users': { description:'Student and staff accounts provisioned by the college will appear here.', columns:['Name','College email','Role','Account status'], rows:[] },
+    'Platform Settings': { description:'Manage the basic settings for your CampusConnect installation.', form:['College name','Official email domain','Support email','Platform announcement'] }
   }
 }
 
@@ -174,21 +174,21 @@ const dashboardContent = {
   student: {
     label: 'Student Portal', title: 'Welcome back, Student', subtitle: 'Your campus life, all in one place.',
     nav: ['Overview', 'Explore Events', 'Event Details', 'Apply to Volunteer', 'My Applications', 'My Team', 'Tasks', 'Notifications'],
-    stats: [['Upcoming Events', '06'], ['My Applications', '02'], ['Tasks Pending', '03']],
+    stats: [['Upcoming Events', '0'], ['My Applications', '0'], ['Tasks Pending', '0']],
     heading: 'Discover what’s happening', description: 'Explore campus events and find opportunities to participate.',
     cards: [['Explore Events', 'Find events and apply to volunteer teams.', 'Browse events'], ['My Applications', 'Track the status of your volunteer applications.', 'View applications'], ['Notifications', 'Stay updated with approvals, tasks and announcements.', 'Open notifications']]
   },
   'event-manager': {
     label: 'Event Manager Portal', title: 'Event Manager Dashboard', subtitle: 'Plan events and coordinate your teams.',
     nav: ['Overview', 'My Events', 'Event Details', 'Volunteer Applications', 'Teams', 'Team Head Management', 'Notifications'],
-    stats: [['Assigned Events', '02'], ['Applications', '24'], ['Active Teams', '05']],
+    stats: [['Assigned Events', '0'], ['Applications', '0'], ['Active Teams', '0']],
     heading: 'Manage your events', description: 'Everything you need to coordinate volunteers and deliver successful events.',
     cards: [['My Events', 'View and update the events assigned to you.', 'Manage events'], ['Volunteer Applications', 'Review student applications and manage approvals.', 'Review applications'], ['Teams & Team Heads', 'Create teams, assign volunteers and appoint Team Heads.', 'Manage teams']]
   },
   admin: {
     label: 'Administration Portal', title: 'Admin Dashboard', subtitle: 'Oversee events and manage CampusConnect.',
     nav: ['Overview', 'Events', 'Create Event', 'Event Managers', 'Assign Managers', 'Users', 'Platform Settings'],
-    stats: [['Total Events', '08'], ['Event Managers', '05'], ['Registered Students', '1,240']],
+    stats: [['Total Events', '0'], ['Event Managers', '0'], ['Registered Students', '0']],
     heading: 'Platform overview', description: 'Manage campus events, assign Event Managers and monitor platform activity.',
     cards: [['Create an Event', 'Set up a new campus event and assign its managers.', 'Create event'], ['Event Managers', 'Create accounts and assign managers to events.', 'Manage managers'], ['User Management', 'Oversee student and staff accounts.', 'Manage users']]
   }
@@ -287,12 +287,8 @@ function App() {
         </section>
 
         <section className="upcoming-section" id="upcoming">
-          <div className="upcoming-intro"><div className="section-kicker">DON'T MISS OUT</div><h2>Upcoming Events</h2><p>Don’t miss out on what’s happening around campus!</p><a className="button button-primary small-button" href="#get-started">View All Events →</a></div>
-          <div className="upcoming-grid">
-            <article className="upcoming-card"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=85" alt="Technology event audience" /><div className="upcoming-meta"><small>▦ &nbsp; Date to be announced</small><strong>Tech Fest</strong><span className="tag technical">Technical</span></div></article>
-            <article className="upcoming-card"><img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=85" alt="Live cultural performance" /><div className="upcoming-meta"><small>▦ &nbsp; Date to be announced</small><strong>Cultural Night</strong><span className="tag cultural">Cultural</span></div></article>
-            <article className="upcoming-card"><img src="https://images.unsplash.com/photo-1461896836934-acca5a6f1e0?auto=format&fit=crop&w=800&q=85" alt="Sports field" /><div className="upcoming-meta"><small>▦ &nbsp; Date to be announced</small><strong>Sports Meet</strong><span className="tag sports">Sports</span></div></article>
-          </div>
+          <div className="upcoming-intro"><div className="section-kicker">CAMPUSCONNECT</div><h2>Upcoming Events</h2><p>College-approved events will be published here.</p></div>
+          <div className="upcoming-empty"><p>No events have been published yet.</p></div>
         </section>
 
         <section className="community-banner"><div><h2>Be a Part of Our Campus Community</h2><p>Join, volunteer, and contribute to campus events.</p></div><a className="button button-light" href="#get-started">Get Started →</a></section>
@@ -304,7 +300,7 @@ function App() {
             <a className="role-card" href="/event-manager-login"><span className="role-icon">♟</span><span><strong>Event Manager</strong><small>Organize and manage events</small></span><b>→</b></a>
             <a className="role-card" href="/admin-login"><span className="role-icon">✦</span><span><strong>Administration</strong><small>Oversee and manage the platform</small></span><b>→</b></a>
           </div>
-          <p className="access-note">Secure sign-in and role-based access will be connected in the next development phase.</p>
+          <p className="access-note">Sign in with your college-provisioned account to access your portal.</p>
         </section>
       </main>
       <footer className="site-footer"><a className="footer-brand" href="#home"><img src="/campusconnect-logo.png" alt="RGUKT Ongole emblem" /><span><strong>RGUKT Ongole</strong><small>CampusConnect</small></span></a><p>© {new Date().getFullYear()} CampusConnect. All rights reserved.</p><div className="footer-social">◉　◎　▶</div></footer>
