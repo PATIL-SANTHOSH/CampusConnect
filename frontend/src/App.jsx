@@ -194,7 +194,10 @@ function DashboardPage({ role, active }) {
     setLoading(true)
     setError('')
     try {
-      const response = await fetch('http://127.0.0.1:8000/events/')
+      const token = sessionStorage.getItem('campusconnect_access_token')
+      const response = await fetch('http://127.0.0.1:8000/events/', {
+        headers: { Authorization: `Bearer ${token}` },
+      })
       const result = await response.json()
       if (!response.ok) throw new Error(result.detail || 'Unable to load published events.')
       setEvents(result.events || [])
