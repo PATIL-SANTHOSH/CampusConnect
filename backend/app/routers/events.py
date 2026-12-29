@@ -1,65 +1,124 @@
-from fastapi import APIRouter, HTTPException
+from datetime import datetime
+from typing import Optional
+from uuid import UUID
 
-from app.database import supabase
+from fastapi import APIRouter, Header, HTTPException
+from pydantic import BaseModel, Field
+
+from app.database import admin_supabase, supabase
 
 router = APIRouter()
 
 
-@router.get("/")
-def get_events():
-    """Fetch all events from the Supabase events table."""
+class EventCreate(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    description: Optional[str] = None
+    category: Optional[str] = None
+    venue: Optional[str] = None
+    start_date: Optional[datetime] = None
+    end_date: Optional[datetime] = None
+    application_deadline: Optional[datetime] = None
+
+
+def require_admin(authorization: str | None):
+    if not authorization or not authorization.lower().startswith("bearer "):
+        raise HTTPException(status_code=401, detail="Authentication required.")
+    token = authorization.split(" ", 1)[1].strip()
+    if not token:
+        raise HTTPException(status_code=401, detail="Authentication required.")
+
+    try:
+        auth_response = supabase.auth.get_user(token)
+    except Exception:
+        raise HTTPException(status_code=401, detail="Session is invalid or expired.")
+
+    if not auth_response or not auth_response.user:
+        raise HTTPException(status_code=401, detail="Session is invalid or expired.")
+    if admin_supabase is None:
+        raise HTTPException(status_code=503, detail="Server authentication is not configured.")
+
+    try:
+        profile = (
+            admin_supabase.table("profiles").select("role")
+            .eq("id", auth_response.user.id).limit(1).execute()
+        )
+    except Exception:
+        raise HTTPException(status_code=503, detail="Unable to verify your account.")
+
+    if not profile.data or profile.data[0].get("role") != "admin":
+        raise HTTPException(status_code=403, detail="Administrator access required.")
+    return auth_response.user
+
+
+@router.get("/admin/list")
+def get_admin_events(authorization: str | None = Header(default=None)):
+    """Return all events to authenticated administrators."""
+    require_admin(authorization)
     try:
         response = (
-            supabase
-            .table("events")
-            .select("*")
-            .order("created_at", desc=True)
-            .execute()
+            admin_supabase.table("events").select("*")
+            .order("created_at", desc=True).execute()
         )
-
-        return {
-            "status": "success",
-            "total_events": len(response.data),
-            "events": response.data,
-        }
-
+        return {"status": "success", "total_events": len(response.data), "events": response.data}
     except Exception as e:
-        print("GET EVENTS ERROR:", repr(e))
-        raise HTTPException(
-            status_code=500,
-            detail="Unable to fetch events from the database.",
-        )
+        print("GET ADMIN EVENTS ERROR:", type(e).__name__, str(e), flush=True)
+        raise HTTPException(status_code=500, detail="Unable to fetch events from the database.")
 
 
-@router.get("/{event_id}")
-def get_event(event_id: str):
-    """Fetch one event by its ID from Supabase."""
+@router.post("/")
+def create_event(event: EventCreate, authorization: str | None = Header(default=None)):
+    """Create a draft event. Only administrators may create events."""
+    user = require_admin(authorization)
+    if event.end_date and event.start_date and event.end_date < event.start_date:
+        raise HTTPException(status_code=422, detail="End date cannot be earlier than start date.")
+
+    payload = event.model_dump(exclude_none=True)
+    payload["title"] = payload["title"].strip()
+    if not payload["title"]:
+        raise HTTPException(status_code=422, detail="Event name is required.")
+    payload["created_by"] = user.id
+    payload["status"] = "draft"
+
     try:
-        response = (
-            supabase
-            .table("events")
-            .select("*")
-            .eq("id", event_id)
-            .limit(1)
-            .execute()
-        )
-
+        response = admin_supabase.table("events").insert(payload).execute()
         if not response.data:
-            raise HTTPException(
-                status_code=404,
-                detail="Event not found.",
-            )
-
-        return {
-            "status": "success",
-            "event": response.data[0],
-        }
-
+            raise HTTPException(status_code=500, detail="The event could not be saved.")
+        return {"status": "success", "message": "Event saved as draft.", "event": response.data[0]}
     except HTTPException:
         raise
     except Exception as e:
-        print("GET EVENT ERROR:", repr(e))
-        raise HTTPException(
-            status_code=500,
-            detail="Unable to fetch the event from the database.",
+        print("CREATE EVENT ERROR:", type(e).__name__, str(e), flush=True)
+        raise HTTPException(status_code=500, detail="Unable to create the event. Please check the event details and try again.")
+
+
+@router.get("/")
+def get_events():
+    """Fetch published events for public/student-facing views."""
+    try:
+        response = (
+            supabase.table("events").select("*")
+            .eq("status", "published")
+            .order("created_at", desc=True).execute()
         )
+        return {"status": "success", "total_events": len(response.data), "events": response.data}
+    except Exception as e:
+        print("GET EVENTS ERROR:", type(e).__name__, str(e), flush=True)
+        raise HTTPException(status_code=500, detail="Unable to fetch events from the database.")
+
+
+@router.get("/{event_id}")
+def get_event(event_id: UUID):
+    """Fetch one published event by its ID."""
+    try:
+        response = (
+            supabase.table("events").select("*")
+            .eq("id", str(event_id)).eq("status", "published").limit(1).execute()
+        )
+        if not response.data:
+            raise HTTPException(status_code=404, detail="Event not found.")
+        return {"status": "success", "event": response.data[0]}
+    except HTTPException:
+        raise
+    except Exception as e:
+        print("GET EVENT ERROR:", type(e).__name__, str(e), flush=True)
+        raise HTTPException(status_code=500, detail="Unable to fetch the event from the database.")
