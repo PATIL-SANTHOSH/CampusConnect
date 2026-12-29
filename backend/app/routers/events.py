@@ -65,6 +65,33 @@ def get_admin_events(authorization: str | None = Header(default=None)):
         raise HTTPException(status_code=500, detail="Unable to fetch events from the database.")
 
 
+@router.patch("/{event_id}/publish")
+def publish_event(event_id: UUID, authorization: str | None = Header(default=None)):
+    """Publish a draft event. Only administrators may publish events."""
+    require_admin(authorization)
+    try:
+        existing = (
+            admin_supabase.table("events").select("id,status")
+            .eq("id", str(event_id)).limit(1).execute()
+        )
+        if not existing.data:
+            raise HTTPException(status_code=404, detail="Event not found.")
+        if existing.data[0].get("status") == "cancelled":
+            raise HTTPException(status_code=422, detail="A cancelled event cannot be published.")
+        response = (
+            admin_supabase.table("events").update({"status": "published"})
+            .eq("id", str(event_id)).execute()
+        )
+        if not response.data:
+            raise HTTPException(status_code=500, detail="The event could not be published.")
+        return {"status": "success", "message": "Event published successfully.", "event": response.data[0]}
+    except HTTPException:
+        raise
+    except Exception as e:
+        print("PUBLISH EVENT ERROR:", type(e).__name__, str(e), flush=True)
+        raise HTTPException(status_code=500, detail="Unable to publish the event. Please try again.")
+
+
 @router.post("/")
 def create_event(event: EventCreate, authorization: str | None = Header(default=None)):
     """Create a draft event. Only administrators may create events."""
