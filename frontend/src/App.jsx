@@ -15,7 +15,45 @@ const steps = [
 
 function PortalLogin({ role }) {
   const title = role === 'admin' ? 'Administration' : role === 'event-manager' ? 'Event Manager' : 'Student'
+  const expectedRole = role === 'event-manager' ? 'event_manager' : role
   const description = role === 'student' ? 'Sign in to explore events and volunteer opportunities.' : role === 'event-manager' ? 'Sign in to manage your assigned campus events.' : 'Sign in to oversee CampusConnect.'
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  const handleLogin = async (event) => {
+    event.preventDefault()
+    setError('')
+    setLoading(true)
+
+    try {
+      const response = await fetch('http://127.0.0.1:8000/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      })
+      const result = await response.json()
+
+      if (!response.ok) {
+        throw new Error(result.detail || 'Login failed. Please try again.')
+      }
+
+      if (result.user?.role !== expectedRole) {
+        throw new Error(`This account does not have access to the ${title} portal.`)
+      }
+
+      sessionStorage.setItem('campusconnect_access_token', result.access_token)
+      sessionStorage.setItem('campusconnect_user', JSON.stringify(result.user))
+      const dashboardPath = role === 'event-manager' ? '/event-manager-dashboard' : `/${role}-dashboard`
+      window.location.assign(dashboardPath)
+    } catch (loginError) {
+      setError(loginError.message || 'Unable to connect to the CampusConnect server.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
   return (
     <div className="portal-page">
       <header className="portal-topbar">
@@ -25,13 +63,13 @@ function PortalLogin({ role }) {
       <main className="portal-main"><section className="portal-card">
         <div className="portal-emblem"><img src="/campusconnect-logo.png" alt="RGUKT Ongole emblem" /></div>
         <div className="section-kicker">CAMPUSCONNECT PORTAL</div><h1>{title} Login</h1><p className="portal-subtitle">{description}</p>
-        <form className="portal-form" onSubmit={(event) => event.preventDefault()}>
-          <label htmlFor="portal-email">Email address</label><input id="portal-email" type="email" placeholder="Enter your email address" required />
-          <label htmlFor="portal-password">Password</label><input id="portal-password" type="password" placeholder="Enter your password" required />
+        <form className="portal-form" onSubmit={handleLogin}>
+          <label htmlFor="portal-email">Email address</label><input id="portal-email" type="email" placeholder="Enter your email address" autoComplete="username" value={email} onChange={event => setEmail(event.target.value)} required />
+          <label htmlFor="portal-password">Password</label><input id="portal-password" type="password" placeholder="Enter your password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} required />
           <div className="portal-form-meta"><label className="remember-label"><input type="checkbox" /> Remember me</label><a href="mailto:campusconnect@rgukt.ac.in?subject=Password%20assistance">Forgot password?</a></div>
-          <button className="button button-primary portal-submit" type="submit">Login to {title} →</button>
+          {error && <p className="portal-login-error" role="alert">{error}</p>}
+          <button className="button button-primary portal-submit" type="submit" disabled={loading}>{loading ? 'Signing in...' : `Login to ${title} →`}</button>
         </form>
-        <p className="portal-demo-note">Authentication will be enabled after Supabase integration.</p>
       </section></main><footer className="portal-footer">© {new Date().getFullYear()} CampusConnect · RGUKT Ongole</footer>
     </div>
   )
