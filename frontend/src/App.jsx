@@ -189,6 +189,27 @@ function DashboardPage({ role, active }) {
     if (role === 'admin' && active === 'Events') loadAdminEvents()
   }, [role, active])
 
+  const publishEvent = async (eventId) => {
+    setLoading(true)
+    setError('')
+    setSuccess('')
+    try {
+      const token = sessionStorage.getItem('campusconnect_access_token')
+      const response = await fetch(`http://127.0.0.1:8000/events/${eventId}/publish`, {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.detail || 'Unable to publish event.')
+      setSuccess('Event published successfully.')
+      await loadAdminEvents()
+    } catch (publishError) {
+      setError(publishError.message || 'Unable to connect to the server.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
   const updateEventField = (field, value) => {
     setEventForm(current => ({ ...current, [field]: value }))
   }
@@ -258,10 +279,11 @@ function DashboardPage({ role, active }) {
       <div className="dashboard-page-content">
         <div className="dashboard-section-heading"><div><h2>Events</h2><p>All events saved in the CampusConnect database.</p></div><button className="button button-primary" type="button" onClick={loadAdminEvents} disabled={loading}>{loading ? 'Loading...' : 'Refresh'}</button></div>
         {error && <p className="portal-login-error" role="alert">{error}</p>}
+        {success && <p className="dashboard-form-note">{success}</p>}
         <section className="dashboard-data-panel">
           <div className="dashboard-panel-top"><h3>Events list ({events.length})</h3><input aria-label="Search events" placeholder="Search events..." value={search} onChange={e => setSearch(e.target.value)} /></div>
-          <div className="dashboard-table-wrap"><table className="dashboard-table"><thead><tr><th>Event</th><th>Category</th><th>Venue</th><th>Start date</th><th>Status</th></tr></thead>
-            <tbody>{events.filter(item => [item.title, item.category, item.venue, item.status].join(' ').toLowerCase().includes(search.toLowerCase())).map(item => <tr key={item.id}><td>{item.title}</td><td>{item.category || '—'}</td><td>{item.venue || '—'}</td><td>{item.start_date ? new Date(item.start_date).toLocaleString() : '—'}</td><td><span className="dashboard-status">{item.status}</span></td></tr>)}</tbody>
+          <div className="dashboard-table-wrap"><table className="dashboard-table"><thead><tr><th>Event</th><th>Category</th><th>Venue</th><th>Start date</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>{events.filter(item => [item.title, item.category, item.venue, item.status].join(' ').toLowerCase().includes(search.toLowerCase())).map(item => <tr key={item.id}><td>{item.title}</td><td>{item.category || '—'}</td><td>{item.venue || '—'}</td><td>{item.start_date ? new Date(item.start_date).toLocaleString() : '—'}</td><td><span className="dashboard-status">{item.status}</span></td><td>{item.status === 'draft' ? <button className="button button-primary" type="button" disabled={loading} onClick={() => publishEvent(item.id)}>Publish</button> : item.status === 'published' ? 'Live' : '—'}</td></tr>)}</tbody>
           </table>{!loading && events.length === 0 && <p className="dashboard-empty">No events have been created yet.</p>}{!loading && events.length > 0 && events.filter(item => [item.title, item.category, item.venue, item.status].join(' ').toLowerCase().includes(search.toLowerCase())).length === 0 && <p className="dashboard-empty">No matching events found.</p>}</div>
         </section>
       </div>
