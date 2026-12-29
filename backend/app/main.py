@@ -41,19 +41,19 @@ def health_check():
 @app.get("/test-db")
 def test_database():
     try:
-        # Query the events table created for CampusConnect.
         result = supabase.table("events").select("id").limit(1).execute()
 
         return {
             "status": "success",
-            "message": "Connected to the CampusConnect database",
+            "message": "Supabase connection successful",
             "table": "events",
             "rows_returned": len(result.data)
         }
 
-    except Exception:
-        # Avoid exposing database credentials or internal error details.
+    except Exception as e:
+        # Print the underlying error in the backend terminal for diagnosis.
+        print("SUPABASE ERROR:", type(e).__name__, str(e), flush=True)
         raise HTTPException(
             status_code=503,
-            detail="Could not connect to the CampusConnect database."
+            detail="Database request failed. Check the backend terminal."
         )
