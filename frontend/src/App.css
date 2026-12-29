@@ -112,3 +112,17 @@
 .dashboard-form-note{padding:12px 14px;background:#f7eddf;border-radius:9px;color:#74552e;font-size:11px;line-height:1.5;margin:14px 0 0}
 .dashboard-page-content .dashboard-action-grid{margin-top:0}
 @media(max-width:620px){.dashboard-data-panel,.dashboard-form-panel{padding:14px}.dashboard-panel-top{align-items:flex-start;flex-direction:column}.dashboard-panel-top input{width:100%}.dashboard-form-grid{grid-template-columns:1fr}.dashboard-table{min-width:500px}}
+
+
+/* Student published events */
+.student-events-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.student-event-card{background:#fffdf9;border:1px solid #eddfd0;border-radius:15px;padding:20px;box-shadow:0 7px 20px #4a192008}
+.student-event-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.student-event-category{font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#8b5a36;background:#f7eddf;padding:6px 10px;border-radius:20px}
+.student-event-live{font-size:9px;font-weight:700;color:#376b4b;background:#e8f2e8;padding:5px 9px;border-radius:20px}
+.student-event-card h3{font:700 19px var(--serif);color:var(--wine);margin:0 0 8px}
+.student-event-description{font-size:11px;line-height:1.65;color:#78696a;margin:0 0 16px;white-space:pre-wrap}
+.student-event-details{display:grid;gap:9px;border-top:1px solid #f0e6dd;padding-top:13px}
+.student-event-details span{display:grid;gap:3px;font-size:11px;color:#5d4b4d}
+.student-event-details strong{font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:#a18b82}
+@media(max-width:700px){.student-events-grid{grid-template-columns:1fr}}
