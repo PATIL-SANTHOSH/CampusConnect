@@ -1,5 +1,6 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+
 from app.database import supabase
 from app.routers import events
 
@@ -40,15 +41,19 @@ def health_check():
 @app.get("/test-db")
 def test_database():
     try:
-        supabase.table("profiles").select("*").limit(1).execute()
+        # Query the events table created for CampusConnect.
+        result = supabase.table("events").select("id").limit(1).execute()
 
         return {
             "status": "success",
-            "message": "Supabase connection successful"
+            "message": "Connected to the CampusConnect database",
+            "table": "events",
+            "rows_returned": len(result.data)
         }
 
     except Exception:
-        return {
-            "status": "error",
-            "message": "Could not connect to the database."
-        }
+        # Avoid exposing database credentials or internal error details.
+        raise HTTPException(
+            status_code=503,
+            detail="Could not connect to the CampusConnect database."
+        )
