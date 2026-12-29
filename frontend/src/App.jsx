@@ -197,13 +197,21 @@ const dashboardContent = {
 function RoleDashboard({ role }) {
   const data = dashboardContent[role]
   const [active, setActive] = useState('Overview')
+
+  const handleLogout = () => {
+    sessionStorage.removeItem('campusconnect_access_token')
+    sessionStorage.removeItem('campusconnect_user')
+    const loginPath = role === 'event-manager' ? '/event-manager-login' : `/${role}-login`
+    window.location.replace(loginPath)
+  }
+
   return (
     <div className="dashboard-shell">
       <aside className="dashboard-sidebar">
         <a className="dashboard-brand" href="/"><img src="/campusconnect-logo.png" alt="RGUKT Ongole" /><span><strong>CampusConnect</strong><small>RGUKT Ongole</small></span></a>
         <div className="dashboard-role-label">{data.label}</div>
         <nav className="dashboard-nav">{data.nav.map((item, index) => <button key={item} className={active === item ? 'active' : ''} onClick={() => setActive(item)}><span>{['⌂','▦','♧','♙','⚙'][index]}</span>{item}</button>)}</nav>
-        <a className="dashboard-logout" href="/">← Back to Home</a>
+        <button className="dashboard-logout" type="button" onClick={handleLogout}>↪ Logout</button>
       </aside>
       <main className="dashboard-main">
         <header className="dashboard-topbar"><div><span className="dashboard-eyebrow">RGUKT ONGOLE · CAMPUSCONNECT</span><h1>{data.title}</h1></div><div className="dashboard-user"><span className="dashboard-avatar">{role === 'student' ? 'S' : role === 'admin' ? 'A' : 'E'}</span><span><strong>{role === 'student' ? 'Student' : role === 'admin' ? 'Administrator' : 'Event Manager'}</strong><small>{data.label}</small></span></div></header>
