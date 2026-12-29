@@ -187,7 +187,23 @@ function DashboardPage({ role, active }) {
 
   useEffect(() => {
     if (role === 'admin' && active === 'Events') loadAdminEvents()
+    if (role === 'student' && active === 'Explore Events') loadPublishedEvents()
   }, [role, active])
+
+  const loadPublishedEvents = async () => {
+    setLoading(true)
+    setError('')
+    try {
+      const response = await fetch('http://127.0.0.1:8000/events/')
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.detail || 'Unable to load published events.')
+      setEvents(result.events || [])
+    } catch (loadError) {
+      setError(loadError.message || 'Unable to connect to the server.')
+    } finally {
+      setLoading(false)
+    }
+  }
 
   const publishEvent = async (eventId) => {
     setLoading(true)
@@ -250,6 +266,32 @@ function DashboardPage({ role, active }) {
   }
 
   const rows = (page.rows || []).filter(row => row.join(' ').toLowerCase().includes(search.toLowerCase()))
+
+  if (role === 'student' && active === 'Explore Events') {
+    return (
+      <div className="dashboard-page-content">
+        <div className="dashboard-section-heading">
+          <div><h2>Explore Events</h2><p>Discover college events published by the administration.</p></div>
+          <button className="button button-primary" type="button" onClick={loadPublishedEvents} disabled={loading}>{loading ? 'Loading...' : 'Refresh'}</button>
+        </div>
+        {error && <p className="portal-login-error" role="alert">{error}</p>}
+        {loading && events.length === 0 && <p className="dashboard-empty">Loading published events...</p>}
+        {!loading && events.length === 0 && !error && <section className="dashboard-data-panel"><p className="dashboard-empty">There are no published events right now. Please check again later.</p></section>}
+        {events.length > 0 && <section className="student-events-grid">
+          {events.map(item => <article className="student-event-card" key={item.id}>
+            <div className="student-event-card-top"><span className="student-event-category">{item.category || 'Campus Event'}</span><span className="student-event-live">Published</span></div>
+            <h3>{item.title}</h3>
+            <p className="student-event-description">{item.description || 'More details about this event will be announced soon.'}</p>
+            <div className="student-event-details">
+              <span><strong>Date</strong>{item.start_date ? new Date(item.start_date).toLocaleString() : 'To be announced'}</span>
+              <span><strong>Venue</strong>{item.venue || 'To be announced'}</span>
+              {item.application_deadline && <span><strong>Application deadline</strong>{new Date(item.application_deadline).toLocaleString()}</span>}
+            </div>
+          </article>)}
+        </section>}
+      </div>
+    )
+  }
 
   if (role === 'admin' && active === 'Create Event') {
     return (
