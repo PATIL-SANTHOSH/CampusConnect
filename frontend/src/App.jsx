@@ -64,6 +64,42 @@ function ProtectedDashboard({ role }) {
   return <RoleDashboard role={role} />
 }
 
+
+function PortalSelection() {
+  const portals = [
+    { title: 'Student', description: 'Explore & participate in events', icon: '◆', href: '/student-login' },
+    { title: 'Event Manager', description: 'Organize and manage events', icon: '♟', href: '/event-manager-login' },
+    { title: 'Administration', description: 'Oversee and manage the platform', icon: '✦', href: '/admin-login' },
+  ]
+
+  return (
+    <div className="portal-selection-page">
+      <header className="portal-selection-header">
+        <a className="brand" href="/" aria-label="CampusConnect home">
+          <img className="brand-logo" src="/campusconnect-logo.png" alt="RGUKT Ongole emblem" />
+          <span className="brand-copy"><strong>RGUKT Ongole</strong><small>CampusConnect</small></span>
+        </a>
+        <a className="portal-back" href="/">← Back to Home</a>
+      </header>
+      <main className="portal-selection-main">
+        <div className="center-heading"><span /><h1>Choose Your Portal</h1><span /></div>
+        <p className="portal-selection-subtitle">Select your role to continue to CampusConnect.</p>
+        <section className="portal-selection-grid" aria-label="Available portals">
+          {portals.map(portal => (
+            <a className="role-card portal-choice-card" href={portal.href} key={portal.title}>
+              <span className="role-icon">{portal.icon}</span>
+              <span><strong>{portal.title}</strong><small>{portal.description}</small></span>
+              <b aria-hidden="true">→</b>
+            </a>
+          ))}
+        </section>
+        <p className="access-note">Sign in with your college-provisioned account to access your portal.</p>
+      </main>
+      <footer className="portal-selection-footer">© {new Date().getFullYear()} CampusConnect · RGUKT Ongole</footer>
+    </div>
+  )
+}
+
 function PortalLogin({ role }) {
   const title = role === 'admin' ? 'Administration' : role === 'event-manager' ? 'Event Manager' : 'Student'
   const expectedRole = role === 'event-manager' ? 'event_manager' : role
@@ -411,6 +447,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
   const path = window.location.pathname.replace(/\/$/, '')
+  if (path === '/access-portal') return <PortalSelection />
   if (path === '/student-login') return <PortalLogin role="student" />
   if (path === '/event-manager-login') return <PortalLogin role="event-manager" />
   if (path === '/admin-login') return <PortalLogin role="admin" />
@@ -429,7 +466,7 @@ function App() {
         <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
           <a href="#about" onClick={closeMenu}>About</a><a href="#events" onClick={closeMenu}>Explore Events</a><a href="#how-it-works" onClick={closeMenu}>How It Works</a><a href="#get-started" onClick={closeMenu}>Get Started</a>
         </nav>
-        <a className="header-login" href="#get-started">♙ <span>Login</span></a>
+        <a className="header-login" href="/access-portal">♙ <span>Login</span></a>
       </header>
 
       <main>
@@ -467,17 +504,8 @@ function App() {
           <div className="upcoming-empty"><p>No events have been published yet.</p></div>
         </section>
 
-        <section className="community-banner"><div><h2>Be a Part of Our Campus Community</h2><p>Join, volunteer, and contribute to campus events.</p></div><a className="button button-light" href="#get-started">Get Started →</a></section>
+        <section className="community-banner"><div><h2>Be a Part of Our Campus Community</h2><p>Join, volunteer, and contribute to campus events.</p></div><a className="button button-light" href="/access-portal">Get Started →</a></section>
 
-        <section className="roles-section" id="get-started">
-          <div className="center-heading"><span /><h2>Access Your Space</h2><span /></div>
-          <div className="role-grid">
-            <a className="role-card" href="/student-login"><span className="role-icon">◆</span><span><strong>Student</strong><small>Explore & participate in events</small></span><b>→</b></a>
-            <a className="role-card" href="/event-manager-login"><span className="role-icon">♟</span><span><strong>Event Manager</strong><small>Organize and manage events</small></span><b>→</b></a>
-            <a className="role-card" href="/admin-login"><span className="role-icon">✦</span><span><strong>Administration</strong><small>Oversee and manage the platform</small></span><b>→</b></a>
-          </div>
-          <p className="access-note">Sign in with your college-provisioned account to access your portal.</p>
-        </section>
       </main>
       <footer className="site-footer"><a className="footer-brand" href="#home"><img src="/campusconnect-logo.png" alt="RGUKT Ongole emblem" /><span><strong>RGUKT Ongole</strong><small>CampusConnect</small></span></a><p>© {new Date().getFullYear()} CampusConnect. All rights reserved.</p><div className="footer-social">◉　◎　▶</div></footer>
     </div>
