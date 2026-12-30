@@ -446,6 +446,28 @@ function RoleDashboard({ role }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [homepageEvents, setHomepageEvents] = useState([])
+  const [homepageEventsLoading, setHomepageEventsLoading] = useState(true)
+  const [homepageEventsError, setHomepageEventsError] = useState('')
+
+  useEffect(() => {
+    if (window.location.pathname !== '/' && window.location.pathname !== '') return
+    let active = true
+    const loadHomepageEvents = async () => {
+      try {
+        const response = await fetch('http://127.0.0.1:8000/events/public')
+        const result = await response.json()
+        if (!response.ok) throw new Error(result.detail || 'Unable to load upcoming events.')
+        if (active) setHomepageEvents(result.events || [])
+      } catch (loadError) {
+        if (active) setHomepageEventsError(loadError.message || 'Unable to load upcoming events.')
+      } finally {
+        if (active) setHomepageEventsLoading(false)
+      }
+    }
+    loadHomepageEvents()
+    return () => { active = false }
+  }, [])
   const closeMenu = () => setMenuOpen(false)
   const path = window.location.pathname.replace(/\/$/, '')
   if (path === '/access-portal') return <PortalSelection />
@@ -501,8 +523,26 @@ function App() {
         </section>
 
         <section className="upcoming-section" id="upcoming">
-          <div className="upcoming-intro"><div className="section-kicker">CAMPUSCONNECT</div><h2>Upcoming Events</h2><p>College-approved events will be published here.</p></div>
-          <div className="upcoming-empty"><p>No events have been published yet.</p></div>
+          <div className="upcoming-intro"><div className="section-kicker">CAMPUSCONNECT</div><h2>Upcoming Events</h2><p>Discover the latest events happening at RGUKT Ongole.</p></div>
+          <div className="upcoming-content">
+            {homepageEventsLoading && <p className="upcoming-message">Loading published events...</p>}
+            {!homepageEventsLoading && homepageEventsError && <p className="upcoming-message upcoming-error">{homepageEventsError}</p>}
+            {!homepageEventsLoading && !homepageEventsError && homepageEvents.length === 0 && <p className="upcoming-message">No events have been published yet. Please check again soon.</p>}
+            {!homepageEventsLoading && !homepageEventsError && homepageEvents.length > 0 && (
+              <div className="upcoming-grid">
+                {homepageEvents.map(item => (
+                  <article className="upcoming-card upcoming-live-card" key={item.id}>
+                    <div className="upcoming-meta">
+                      <small>{item.category || 'Campus Event'} · {item.start_date ? new Date(item.start_date).toLocaleDateString() : 'Date to be announced'}</small>
+                      <strong>{item.title}</strong>
+                      <p>{item.description || 'More details about this event will be announced soon.'}</p>
+                      <span className="upcoming-venue">{item.venue || 'Venue to be announced'}</span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
         </section>
 
 
