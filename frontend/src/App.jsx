@@ -82,6 +82,7 @@ function PortalSelection() {
         <a className="portal-back" href="/">← Back to Home</a>
       </header>
       <main className="portal-selection-main">
+        <img className="portal-selection-logo" src="/campusconnect-logo.png" alt="RGUKT Ongole logo" />
         <div className="center-heading"><span /><h1>Choose Your Portal</h1><span /></div>
         <p className="portal-selection-subtitle">Select your role to continue to CampusConnect.</p>
         <section className="portal-selection-grid" aria-label="Available portals">
