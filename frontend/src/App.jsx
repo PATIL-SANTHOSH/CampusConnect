@@ -464,7 +464,7 @@ function App() {
         </a>
         <button className="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span /><span /><span /></button>
         <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
-          <a href="#about" onClick={closeMenu}>About</a><a href="#events" onClick={closeMenu}>Explore Events</a><a href="#how-it-works" onClick={closeMenu}>How It Works</a><a href="#get-started" onClick={closeMenu}>Get Started</a>
+          <a href="#about" onClick={closeMenu}>About</a><a href="#events" onClick={closeMenu}>Explore Events</a><a href="#how-it-works" onClick={closeMenu}>How It Works</a><a href="/access-portal" onClick={closeMenu}>Get Started</a>
         </nav>
         <a className="header-login" href="/access-portal">♙ <span>Login</span></a>
       </header>
