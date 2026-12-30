@@ -126,3 +126,23 @@
 .student-event-details span{display:grid;gap:3px;font-size:11px;color:#5d4b4d}
 .student-event-details strong{font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:#a18b82}
 @media(max-width:700px){.student-events-grid{grid-template-columns:1fr}}
+
+
+/* Dedicated portal selection page */
+.portal-selection-page{min-height:100vh;display:flex;flex-direction:column;background:var(--paper)}
+.portal-selection-header{height:78px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ead8c2;background:#fffaf2}
+.portal-selection-main{width:min(100%,1240px);flex:1;margin:0 auto;padding:clamp(55px,10vh,105px) 5% 50px}
+.portal-selection-main .center-heading{margin-bottom:12px}
+.portal-selection-main .center-heading h1{font:700 clamp(27px,3vw,36px) var(--serif);color:var(--wine);margin:0}
+.portal-selection-subtitle{text-align:center;color:var(--muted);font-size:13px;margin:0 auto 34px}
+.portal-selection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.portal-choice-card{min-height:112px;padding:20px 23px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.portal-choice-card:hover{transform:translateY(-3px);border-color:#c99a5a;box-shadow:0 12px 28px #5a1b2a10}
+.portal-choice-card .role-icon{font-size:32px}
+.portal-choice-card strong{font-size:21px}
+.portal-choice-card small{font-size:11px}
+.portal-choice-card>b{width:31px;height:31px;flex:0 0 31px}
+.portal-selection-main .access-note{font-size:12px;margin-top:22px}
+.portal-selection-footer{text-align:center;padding:20px;font-size:11px;color:#8a7778;border-top:1px solid #eadbc9}
+@media(max-width:760px){.portal-selection-main{padding:55px 6% 40px}.portal-selection-grid{grid-template-columns:1fr;gap:13px}.portal-choice-card{min-height:94px}.portal-selection-subtitle{margin-bottom:26px}}
+@media(max-width:520px){.portal-selection-header{height:68px;padding:0 4%}.portal-selection-main .center-heading{gap:10px}.portal-selection-main .center-heading span{width:22px}.portal-selection-main .center-heading h1{font-size:25px}}
