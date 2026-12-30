@@ -154,6 +154,24 @@ def get_events(authorization: str | None = Header(default=None)):
         raise HTTPException(status_code=500, detail="Unable to fetch events from the database.")
 
 
+@router.get("/public")
+def get_public_events():
+    """Return published event details for the public CampusConnect landing page."""
+    if admin_supabase is None:
+        raise HTTPException(status_code=503, detail="Event service is not configured.")
+    try:
+        response = (
+            admin_supabase.table("events")
+            .select("id,title,description,category,venue,start_date,end_date,application_deadline,status,created_at")
+            .eq("status", "published")
+            .order("created_at", desc=True)
+            .execute()
+        )
+        return {"status": "success", "total_events": len(response.data), "events": response.data}
+    except Exception as e:
+        print("GET PUBLIC EVENTS ERROR:", type(e).__name__, str(e), flush=True)
+        raise HTTPException(status_code=500, detail="Unable to fetch published events.")
+
 @router.get("/{event_id}")
 def get_event(event_id: UUID, authorization: str | None = Header(default=None)):
     """Fetch one published event using the authenticated user's RLS permissions."""
