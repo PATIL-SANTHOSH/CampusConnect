@@ -169,3 +169,7 @@
 .portal-choice-card:hover{background:#ead8c8;border-color:#c99a5a;box-shadow:0 12px 28px #5a1b2a18}
 .portal-choice-card .role-icon{color:#700d2b}
 .portal-choice-card>b{background:#e3cdb8;color:#700d2b}
+
+
+.portal-selection-logo{display:block;width:92px;height:92px;object-fit:contain;margin:0 auto 22px}
+@media(max-width:520px){.portal-selection-logo{width:76px;height:76px;margin-bottom:17px}}
