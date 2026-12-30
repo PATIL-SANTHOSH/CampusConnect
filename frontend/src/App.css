@@ -162,3 +162,10 @@
 .portal-selection-main .access-note{font-size:12px;margin-top:30px}
 @media(max-width:900px){.portal-selection-main{padding-left:4%;padding-right:4%}.portal-selection-grid{gap:14px}.portal-choice-card{padding:22px 18px;gap:13px}.portal-choice-card .role-icon{min-width:40px;font-size:34px}.portal-choice-card strong{font-size:20px}.portal-choice-card small{font-size:10px}}
 @media(max-width:760px){.portal-selection-main{padding:45px 6% 40px}.portal-selection-subtitle{margin-bottom:28px}.portal-selection-grid{grid-template-columns:1fr;gap:14px}.portal-choice-card{min-height:108px;padding:20px 22px}.portal-choice-card strong{font-size:21px}.portal-choice-card small{font-size:11px}}
+
+
+/* Give portal cards a slightly deeper warm tone for better visual presence */
+.portal-choice-card{background:#f2e4d7;border-color:#dfc7b0;box-shadow:0 5px 16px #5a1b2a0a}
+.portal-choice-card:hover{background:#ead8c8;border-color:#c99a5a;box-shadow:0 12px 28px #5a1b2a18}
+.portal-choice-card .role-icon{color:#700d2b}
+.portal-choice-card>b{background:#e3cdb8;color:#700d2b}
