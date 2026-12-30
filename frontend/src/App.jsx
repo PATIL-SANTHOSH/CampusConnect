@@ -505,7 +505,6 @@ function App() {
           <div className="upcoming-empty"><p>No events have been published yet.</p></div>
         </section>
 
-        <section className="community-banner"><div><h2>Be a Part of Our Campus Community</h2><p>Join, volunteer, and contribute to campus events.</p></div><a className="button button-light" href="/access-portal">Get Started →</a></section>
 
       </main>
       <footer className="site-footer"><a className="footer-brand" href="#home"><img src="/campusconnect-logo.png" alt="RGUKT Ongole emblem" /><span><strong>RGUKT Ongole</strong><small>CampusConnect</small></span></a><p>© {new Date().getFullYear()} CampusConnect. All rights reserved.</p><div className="footer-social">◉　◎　▶</div></footer>
