@@ -178,3 +178,25 @@
 /* Increase portal page logo prominence */
 .portal-selection-logo{width:132px;height:132px;margin-bottom:25px}
 @media(max-width:520px){.portal-selection-logo{width:108px;height:108px;margin-bottom:20px}}
+
+
+/* Center and enlarge all content in the portal chooser */
+.portal-selection-main{align-items:center;text-align:center}
+.portal-selection-logo{width:166px;height:166px;margin:0 auto 26px}
+.portal-selection-main .center-heading{width:100%;justify-content:center}
+.portal-selection-subtitle{width:100%;text-align:center}
+.portal-selection-grid{width:100%;justify-items:stretch}
+.portal-choice-card{position:relative;justify-content:center;text-align:center;flex-direction:column;gap:10px;min-height:178px;padding:25px 48px}
+.portal-choice-card .role-icon{min-width:0;font-size:42px;line-height:1.1}
+.portal-choice-card>span:nth-child(2){align-items:center}
+.portal-choice-card strong{font-size:25px}
+.portal-choice-card small{text-align:center}
+.portal-choice-card>b{position:absolute;right:24px;top:50%;transform:translateY(-50%)}
+.portal-selection-main .access-note{width:100%;text-align:center}
+@media(max-width:760px){
+  .portal-selection-logo{width:136px;height:136px;margin-bottom:20px}
+  .portal-choice-card{min-height:150px;padding:22px 48px}
+  .portal-choice-card .role-icon{font-size:38px}
+  .portal-choice-card strong{font-size:22px}
+  .portal-choice-card>b{right:18px}
+}
